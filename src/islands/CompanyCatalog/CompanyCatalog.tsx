@@ -10,6 +10,7 @@ import type { Company } from "../../utils/getCompanies";
 import type { Pagination } from "../interfaces/pagination";
 
 import "./catalog.css";
+import JumpToCheckpointButton from "../JumpToCheckpointButton/JumpToCheckpointButton";
 
 interface CompanyCatalogProps {
   data: readonly Company[];
@@ -71,16 +72,21 @@ export default function CompanyCatalog({ data }: CompanyCatalogProps) {
   }, [pagination.currentPage, pagination.perPage]);
 
   return (
-    <div id="catalog-container">
-      <TableView data={paginateData} />
-      <CardsView data={paginateData} />
-      <Paginator
-        dataLength={data.length}
-        currentPage={pagination.currentPage}
-        perPage={pagination.perPage}
-        onChangePage={handleChangePage}
-        onChangePerPage={handleChangePerPage}
+    <>
+      <JumpToCheckpointButton
+        handleJumpToCheckpoint={() => console.log("PORTAL")}
       />
-    </div>
+      <div id="catalog-container">
+        <TableView data={paginateData} />
+        <CardsView data={paginateData} />
+        <Paginator
+          dataLength={data.length}
+          currentPage={pagination.currentPage}
+          perPage={pagination.perPage}
+          onChangePage={handleChangePage}
+          onChangePerPage={handleChangePerPage}
+        />
+      </div>
+    </>
   );
 }

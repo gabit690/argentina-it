@@ -10,6 +10,10 @@
   box-shadow: 1px 1px 4px 0px var(--orange-dark);
 }
 
+.card[data-checkpoint="true"] {
+  border: var(--highlight-border);
+}
+
 .card .card-header {
   background-color: var(--orange-intense);
   padding: 10px;

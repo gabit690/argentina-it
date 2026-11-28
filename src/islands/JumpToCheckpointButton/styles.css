@@ -1,0 +1,17 @@
+#jump-to-checkpoint-button {
+  background-color: var(--light-blue);
+  border-radius: var(--border-radius);
+  padding: 10px 20px;
+}
+
+#jump-to-checkpoint-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+#jump-to-checkpoint-button:disabled {
+  border-color: grey;
+  fill: grey;
+  background-color: #cee5ff;
+  cursor: not-allowed;
+}
