@@ -7,7 +7,11 @@ interface Props {
 
 export default function StarIconButton({ onHandleClick, selected }: Props) {
   return (
-    <button class="star-container" onClick={onHandleClick}>
+    <button
+      class="star-container"
+      onClick={onHandleClick}
+      title={`${selected ? "Desm" : "M"}arcar compañía`}
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         class={`star-icon ${selected && "checked"}`}

@@ -2,6 +2,7 @@
   background-color: var(--light-blue);
   border-radius: var(--border-radius);
   padding: 10px 20px;
+  cursor: pointer;
 }
 
 #jump-to-checkpoint-button svg {
