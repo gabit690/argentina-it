@@ -1,0 +1,15 @@
+.star-container {
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.star-icon {
+  width: 24px;
+  height: 24px;
+  fill: var(--orange-dark);
+}
+
+.star-icon.checked {
+  fill: var(--light-blue);
+}

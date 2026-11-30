@@ -1,40 +1,46 @@
+import { useStore } from "@nanostores/preact";
 import { useCallback, useLayoutEffect, useRef, useState } from "preact/hooks";
 
 import Paginator from "./Paginator/Paginator";
 import CardsView from "./CardsView/CardsView";
 import TableView from "./TableView/TableView";
+import JumpToCheckpointButton from "../JumpToCheckpointButton/JumpToCheckpointButton";
+
+import {
+  INITIAL_PAGINATION,
+  jumpToCheckpoint,
+  scrollDownCatalog,
+  scrollToCompany,
+  type CompanyCatalogProps,
+} from "./helpers";
 
 import { getPaginateData } from "./getPaginateData";
-
-import type { Company } from "../../utils/getCompanies";
 import type { Pagination } from "../interfaces/pagination";
 
 import "./catalog.css";
-
-interface CompanyCatalogProps {
-  data: readonly Company[];
-}
-
-const INITIAL_PAGINATION: Pagination = {
-  currentPage: 1,
-  perPage: 10,
-};
+import { $focusCompany, toggleFocusCompany } from "../../stores/focus-company";
+import { useHydrated } from "./hooks/useHydrated";
+import { $companyId } from "../../stores/company-id";
 
 export default function CompanyCatalog({ data }: CompanyCatalogProps) {
   const [pagination, setPagination] = useState<Pagination>(INITIAL_PAGINATION);
   const isFirstRender = useRef(true);
 
-  const TOTAL_PAGES = Math.ceil(data.length / pagination.perPage);
+  const storedId = useStore($companyId);
+  const hydrated = useHydrated();
+  const id = hydrated ? storedId : "";
+  const focusCompany = useStore($focusCompany);
 
   const handleChangePage = useCallback(
     (nextPage: number) => {
+      const TOTAL_PAGES = Math.ceil(data.length / pagination.perPage);
       if (nextPage < 1 || nextPage > TOTAL_PAGES) return;
       setPagination((prevState) => ({
         ...prevState,
         currentPage: nextPage,
       }));
     },
-    [TOTAL_PAGES],
+    [pagination],
   );
 
   const handleChangePerPage = useCallback((nextPerPage: number) => {
@@ -44,43 +50,46 @@ export default function CompanyCatalog({ data }: CompanyCatalogProps) {
     });
   }, []);
 
+  useLayoutEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (focusCompany) {
+      scrollToCompany();
+      toggleFocusCompany();
+    } else {
+      scrollDownCatalog();
+    }
+  }, [pagination.currentPage, pagination.perPage, focusCompany]);
+
   const paginateData = getPaginateData(
     data,
     pagination.currentPage,
     pagination.perPage,
   );
 
-  useLayoutEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
-    const body = document.body;
-    const catalog = document.getElementById("catalog-container");
-
-    if (!catalog) return;
-
-    const catalogHeight = catalog.getBoundingClientRect().height;
-    const viewportHeight = window.innerHeight;
-
-    body.scrollIntoView({
-      behavior: "instant",
-      block: catalogHeight >= viewportHeight ? "start" : "end",
-    });
-  }, [pagination.currentPage, pagination.perPage]);
-
   return (
-    <div id="catalog-container">
-      <TableView data={paginateData} />
-      <CardsView data={paginateData} />
-      <Paginator
-        dataLength={data.length}
-        currentPage={pagination.currentPage}
-        perPage={pagination.perPage}
-        onChangePage={handleChangePage}
-        onChangePerPage={handleChangePerPage}
+    <>
+      <JumpToCheckpointButton
+        companyId={id}
+        handleJumpToCheckpoint={() => {
+          if (!Boolean(id)) return;
+          jumpToCheckpoint(id, data, pagination, setPagination);
+          toggleFocusCompany();
+        }}
       />
-    </div>
+      <div id="catalog-container">
+        <TableView data={paginateData} id={id} />
+        <CardsView data={paginateData} id={id} />
+        <Paginator
+          dataLength={data.length}
+          currentPage={pagination.currentPage}
+          perPage={pagination.perPage}
+          onChangePage={handleChangePage}
+          onChangePerPage={handleChangePerPage}
+        />
+      </div>
+    </>
   );
 }

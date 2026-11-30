@@ -1,38 +1,41 @@
 import type { Company } from "../../../utils/getCompanies";
-import CompanyContact from "../CompanyContact/CompanyContact";
+import CompanyContact from "../CompanyActions/CompanyActions";
 import "./table-view.css";
 
-interface TableViewProps {
+interface Props {
+  readonly id: string;
   readonly data: readonly Company[];
 }
 
-export default function TableView({ data }: TableViewProps) {
+export default function TableView({ id, data }: Props) {
   return (
     <table id="table-container">
       <colgroup>
         <col style={{ width: "200px" }} />
         <col />
-        <col style={{ width: "100px" }} />
+        <col style={{ width: "140px" }} />
       </colgroup>
       <thead>
         <tr>
           <th>nombre</th>
           <th>especialidades</th>
-          <th>contacto</th>
+          <th>acciones</th>
         </tr>
       </thead>
       <tbody>
         {data.map(({ name, specialties, web, linkedin }) => (
-          <tr key={name}>
+          <tr key={name} data-checkpoint={name === id}>
             <td>{name}</td>
             <td>
               <div>{specialties}</div>
             </td>
             <td>
               <CompanyContact
+                companyId={name}
                 web={web}
                 linkedin={linkedin}
                 iconContainerClass="contact-icons"
+                companySelected={name === id}
               />
             </td>
           </tr>

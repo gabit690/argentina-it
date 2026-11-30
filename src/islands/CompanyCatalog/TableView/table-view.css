@@ -33,6 +33,10 @@ table td:first-child {
   gap: 20px;
 }
 
+tr[data-checkpoint="true"] {
+  outline: 4px outset var(--light-blue);
+}
+
 @media (min-width: 800px) {
   #table-container {
     display: table;

@@ -1,12 +1,18 @@
-import "./company-contact.css";
+import { setCompanytId } from "../../../stores/company-id";
+import StarIconButton from "../StarIcon/StarIconButton";
+import "./company-actions.css";
 
 interface CompanyContactProps {
+  companyId: string;
+  companySelected: boolean;
+  iconContainerClass: string;
   web?: string;
   linkedin?: string;
-  iconContainerClass: string;
 }
 
 export default function CompanyContact({
+  companyId,
+  companySelected,
   web,
   linkedin,
   iconContainerClass,
@@ -18,7 +24,7 @@ export default function CompanyContact({
           href={web}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Sitio web de la compañía"
+          aria-label="Sitio web de la empresa"
           title="Sitio web de la companía"
         >
           <svg
@@ -47,6 +53,10 @@ export default function CompanyContact({
           </svg>
         </a>
       )}
+      <StarIconButton
+        onHandleClick={() => setCompanytId(companySelected ? "" : companyId)}
+        selected={companySelected}
+      />
     </div>
   );
 }
