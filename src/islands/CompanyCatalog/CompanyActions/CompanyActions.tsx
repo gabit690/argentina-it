@@ -24,7 +24,7 @@ export default function CompanyContact({
           href={web}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Sitio web de la compañía"
+          aria-label="Sitio web de la empresa"
           title="Sitio web de la companía"
         >
           <svg
