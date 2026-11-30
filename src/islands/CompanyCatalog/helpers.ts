@@ -16,12 +16,9 @@ export const scrollDownCatalog = () => {
 
   if (!catalog) return;
 
-  const catalogHeight = catalog.getBoundingClientRect().height;
-  const viewportHeight = window.innerHeight;
-
   body.scrollIntoView({
     behavior: "instant",
-    block: catalogHeight >= viewportHeight ? "start" : "end",
+    block: "start",
   });
 };
 
@@ -33,6 +30,7 @@ export const scrollToCompany = () => {
     companyContainer = document.querySelector('tr[data-checkpoint="true"]');
   }
   if (!companyContainer) return;
+
   companyContainer.scrollIntoView({
     behavior: "smooth",
     block: "center",

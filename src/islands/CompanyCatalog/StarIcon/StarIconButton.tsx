@@ -10,7 +10,7 @@ export default function StarIconButton({ onHandleClick, selected }: Props) {
     <button
       class="star-container"
       onClick={onHandleClick}
-      title={`${selected ? "Desm" : "M"}arcar compañía`}
+      title={`${selected ? "Desm" : "M"}arcar empresa`}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

@@ -1,5 +1,5 @@
-import { persistentBoolean } from "@nanostores/persistent";
+import { atom } from "nanostores";
 
-export const $focusCompany = persistentBoolean("focusCompany", false);
+export const $focusCompany = atom<boolean>(false);
 
 export const toggleFocusCompany = () => $focusCompany.set(!$focusCompany.get());
