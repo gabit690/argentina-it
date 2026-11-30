@@ -40,7 +40,7 @@ export const scrollToCompany = () => {
 };
 
 export function jumpToCheckpoint(
-  companyId: string | null,
+  companyId: string,
   data: readonly Company[],
   pagination: Pagination,
   setPagination: (pagination: Pagination) => void,

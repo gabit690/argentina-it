@@ -1,15 +1,12 @@
-import { useStore } from "@nanostores/preact";
 import type { Company } from "../../../utils/getCompanies";
 import CompanyContact from "../CompanyActions/CompanyActions";
 import "./cards.css";
-import { $companyId } from "../../../stores/company-id";
 
 interface Props {
+  readonly id: string;
   readonly data: readonly Company[];
 }
-export default function CardsView({ data }: Props) {
-  const id = useStore($companyId);
-
+export default function CardsView({ id, data }: Props) {
   return (
     <div id="cards-container">
       {data.map(({ name, specialties, web, linkedin }) => (

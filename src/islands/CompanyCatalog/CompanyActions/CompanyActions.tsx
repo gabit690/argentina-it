@@ -54,7 +54,7 @@ export default function CompanyContact({
         </a>
       )}
       <StarIconButton
-        onHandleClick={() => setCompanytId(companyId)}
+        onHandleClick={() => setCompanytId(companySelected ? "" : companyId)}
         selected={companySelected}
       />
     </div>

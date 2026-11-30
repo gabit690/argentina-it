@@ -1,13 +1,9 @@
+import { useStore } from "@nanostores/preact";
 import { useCallback, useLayoutEffect, useRef, useState } from "preact/hooks";
 
 import Paginator from "./Paginator/Paginator";
 import CardsView from "./CardsView/CardsView";
 import TableView from "./TableView/TableView";
-
-import { getPaginateData } from "./getPaginateData";
-
-import type { Pagination } from "../interfaces/pagination";
-
 import JumpToCheckpointButton from "../JumpToCheckpointButton/JumpToCheckpointButton";
 
 import {
@@ -17,15 +13,22 @@ import {
   scrollToCompany,
   type CompanyCatalogProps,
 } from "./helpers";
+
+import { getPaginateData } from "./getPaginateData";
+import type { Pagination } from "../interfaces/pagination";
+
 import "./catalog.css";
-import { $companyId } from "../../stores/company-id";
-import { useStore } from "@nanostores/preact";
 import { $focusCompany, toggleFocusCompany } from "../../stores/focus-company";
+import { useHydrated } from "./hooks/useHydrated";
+import { $companyId } from "../../stores/company-id";
 
 export default function CompanyCatalog({ data }: CompanyCatalogProps) {
   const [pagination, setPagination] = useState<Pagination>(INITIAL_PAGINATION);
   const isFirstRender = useRef(true);
-  const id = useStore($companyId);
+
+  const storedId = useStore($companyId);
+  const hydrated = useHydrated();
+  const id = hydrated ? storedId : "";
   const focusCompany = useStore($focusCompany);
 
   const handleChangePage = useCallback(
@@ -53,7 +56,6 @@ export default function CompanyCatalog({ data }: CompanyCatalogProps) {
       return;
     }
     if (focusCompany) {
-      if (id == null) return;
       scrollToCompany();
       toggleFocusCompany();
     } else {
@@ -78,8 +80,8 @@ export default function CompanyCatalog({ data }: CompanyCatalogProps) {
         }}
       />
       <div id="catalog-container">
-        <TableView data={paginateData} />
-        <CardsView data={paginateData} />
+        <TableView data={paginateData} id={id} />
+        <CardsView data={paginateData} id={id} />
         <Paginator
           dataLength={data.length}
           currentPage={pagination.currentPage}

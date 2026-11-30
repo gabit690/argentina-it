@@ -1,16 +1,13 @@
-import { useStore } from "@nanostores/preact";
 import type { Company } from "../../../utils/getCompanies";
 import CompanyContact from "../CompanyActions/CompanyActions";
 import "./table-view.css";
-import { $companyId } from "../../../stores/company-id";
 
 interface Props {
+  readonly id: string;
   readonly data: readonly Company[];
 }
 
-export default function TableView({ data }: Props) {
-  const id = useStore($companyId);
-
+export default function TableView({ id, data }: Props) {
   return (
     <table id="table-container">
       <colgroup>

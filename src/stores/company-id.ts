@@ -1,5 +1,5 @@
-import { atom } from "nanostores";
+import { persistentAtom } from "@nanostores/persistent";
 
-export const $companyId = atom<string | null>(null);
+export const $companyId = persistentAtom<string>("company", "");
 
-export const setCompanytId = (id: string | null) => $companyId.set(id);
+export const setCompanytId = (id: string) => $companyId.set(id);

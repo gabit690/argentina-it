@@ -2,7 +2,7 @@ import { createPortal, useEffect, useState } from "preact/compat";
 import "./styles.css";
 
 interface Props {
-  companyId: string | null;
+  companyId: string;
   handleJumpToCheckpoint: VoidFunction;
 }
 
