@@ -3,8 +3,20 @@ import RootLayout from "../layouts/RootLayout.astro";
 ---
 
 <RootLayout title="Página no encontrada" noIndex>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/images/404.webp"
+    fetchpriority="high"
+  />
   <div id="not-found-container">
-    <img src="/images/404.webp" alt="Imagén de Gaturro vandalizado" />
+    <img
+      src="/images/404.webp"
+      alt="Imagén de Gaturro vandalizado"
+      fetchpriority="high"
+      decoding="sync"
+    />
     <p>La página que buscás no existe.</p>
     <a href="/">ir al inicio</a>
   </div>

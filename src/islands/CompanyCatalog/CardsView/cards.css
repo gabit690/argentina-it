@@ -7,11 +7,10 @@
 #cards-container .card {
   overflow: hidden;
   border-radius: var(--border-radius);
-  box-shadow: 1px 1px 4px 0px var(--orange-dark);
 }
 
 .card[data-checkpoint="true"] {
-  border: var(--highlight-border);
+  outline: 4px outset var(--light-blue);
 }
 
 .card .card-header {

@@ -34,7 +34,7 @@ table td:first-child {
 }
 
 tr[data-checkpoint="true"] {
-  border: var(--highlight-border);
+  outline: 4px outset var(--light-blue);
 }
 
 @media (min-width: 800px) {
