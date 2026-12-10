@@ -2,8 +2,12 @@
   display: flex;
 }
 
-a .social-icon {
+.social-link {
   width: 24px;
   height: 24px;
-  fill: var(--orange-dark);
+  color: var(--orange-dark);
+}
+
+.social-link:visited {
+  color: var(--orange-intense);
 }
